@@ -1,251 +1,923 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>Sanjay KC | Backend Developer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Professional portfolio for Sanjay K C, Java Developer specializing in Core Java, Spring Boot, SDLC, QA, and cloud-native software solutions.">
+    <title>Sanjay K C | Java Developer</title>
     <style>
+        :root {
+            --ink: #15201c;
+            --muted: #5e6a64;
+            --line: #dbe2dd;
+            --paper: #fbfcfa;
+            --panel: #ffffff;
+            --accent: #0f766e;
+            --accent-dark: #104a45;
+            --gold: #bd7b22;
+            --green-soft: #e7f4ef;
+            --gold-soft: #fbf1df;
+            --blue-soft: #e9f0fb;
+            --shadow: 0 18px 50px rgba(21, 32, 28, 0.12);
+        }
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background: #0a0a0a;
-            color: #fff;
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
             line-height: 1.6;
         }
 
         a {
-            text-decoration: none;
             color: inherit;
+            text-decoration: none;
         }
 
-        /* Navbar */
-        nav {
+        img, svg {
+            max-width: 100%;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid rgba(219, 226, 221, 0.82);
+            background: rgba(251, 252, 250, 0.92);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1160px;
+            min-height: 72px;
+            margin: 0 auto;
+            padding: 0 24px;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--ink);
+            color: white;
+            font-size: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.78fr);
+            align-items: center;
+            gap: 54px;
+            min-height: calc(100vh - 72px);
+            padding: 64px 24px 46px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 18px;
+            color: var(--accent-dark);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 34px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        h1 {
+            max-width: 760px;
+            margin: 0;
+            font-size: clamp(42px, 7vw, 82px);
+            line-height: 0.98;
+            letter-spacing: 0;
+        }
+
+        .lead {
+            max-width: 690px;
+            margin: 24px 0 0;
+            color: var(--muted);
+            font-size: clamp(17px, 2vw, 21px);
+        }
+
+        .hero-actions, .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 18px;
+            border: 1px solid var(--ink);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(21, 32, 28, 0.13);
+        }
+
+        .button.primary {
+            background: var(--ink);
+            color: white;
+        }
+
+        .button.secondary {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .hero-panel {
+            position: relative;
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .hero-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 8px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), #456e95);
+        }
+
+        .profile-card {
+            display: grid;
+            gap: 22px;
+        }
+
+        .profile-top {
             display: flex;
             justify-content: space-between;
-            padding: 20px 10%;
-            border-bottom: 1px solid #222;
+            gap: 20px;
+            padding-top: 8px;
         }
 
-        nav h1 {
-            font-size: 20px;
-        }
-
-        nav div a {
-            margin-left: 20px;
-            color: #aaa;
-            transition: 0.3s;
-        }
-
-        nav div a:hover {
-            color: #fff;
-        }
-
-        /* Hero */
-        .hero {
-            text-align: center;
-            padding: 100px 20px;
-        }
-
-        .hero h2 {
-            font-size: 50px;
-        }
-
-        .hero p {
-            color: #aaa;
-            max-width: 600px;
-            margin: 20px auto;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            margin: 10px;
-            border-radius: 8px;
-            transition: 0.3s;
-        }
-
-        .btn-primary {
-            background: #fff;
-            color: #000;
-        }
-
-        .btn-secondary {
-            border: 1px solid #333;
-        }
-
-        .btn:hover {
-            opacity: 0.8;
-        }
-
-        /* Sections */
-        section {
-            padding: 60px 10%;
-            border-top: 1px solid #222;
-        }
-
-        h3 {
-            margin-bottom: 20px;
-            font-size: 24px;
-        }
-
-        p {
-            color: #aaa;
-        }
-
-        /* Projects */
-        .grid {
+        .avatar {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            place-items: center;
+            width: 96px;
+            height: 96px;
+            flex: 0 0 auto;
+            border-radius: 8px;
+            background: var(--green-soft);
+            color: var(--accent-dark);
+            font-size: 28px;
+            font-weight: 900;
+        }
+
+        .profile-top h2 {
+            margin: 0;
+            font-size: 26px;
+            line-height: 1.1;
+        }
+
+        .profile-top p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .metric {
+            min-height: 100px;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fbfdfc;
+        }
+
+        .metric strong {
+            display: block;
+            color: var(--accent-dark);
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .metric span {
+            display: block;
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .architecture {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: linear-gradient(180deg, #f8fbf9, #ffffff);
+        }
+
+        .section {
+            padding: 86px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .section-heading {
+            display: grid;
+            grid-template-columns: minmax(220px, 0.38fr) minmax(0, 0.62fr);
+            gap: 40px;
+            align-items: start;
+            margin-bottom: 34px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: clamp(30px, 4vw, 46px);
+            line-height: 1.06;
+            letter-spacing: 0;
+        }
+
+        .section-heading p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(290px, 0.42fr);
+            gap: 22px;
+        }
+
+        .panel, .project-card, .timeline-item {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+            box-shadow: 0 10px 26px rgba(21, 32, 28, 0.06);
+        }
+
+        .panel {
+            padding: 28px;
+        }
+
+        .panel h3, .project-card h3, .timeline-item h3 {
+            margin: 0;
+            font-size: 22px;
+            line-height: 1.2;
+        }
+
+        .panel p {
+            margin: 14px 0 0;
+            color: var(--muted);
+        }
+
+        .quick-list {
+            display: grid;
+            gap: 12px;
+            margin: 18px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .quick-list li {
+            display: flex;
+            gap: 12px;
+            color: var(--muted);
+        }
+
+        .quick-list li::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            flex: 0 0 auto;
+            margin-top: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline {
+            display: grid;
+            gap: 18px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr);
+            gap: 24px;
+            padding: 26px;
+        }
+
+        .timeline-date {
+            color: var(--accent-dark);
+            font-weight: 900;
+        }
+
+        .role-meta {
+            margin: 8px 0 16px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .timeline-item ul, .project-card ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        .timeline-item li, .project-card li {
+            margin-bottom: 10px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
-        .card {
-            border: 1px solid #222;
-            padding: 20px;
-            border-radius: 12px;
-            transition: 0.3s;
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 310px;
+            padding: 26px;
         }
 
-        .card:hover {
-            border-color: #555;
-            transform: translateY(-5px);
+        .project-kicker {
+            display: inline-flex;
+            width: fit-content;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: var(--green-soft);
+            color: var(--accent-dark);
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
         }
 
-        /* Skills */
-        .skills span {
-            display: inline-block;
-            border: 1px solid #333;
-            padding: 8px 15px;
-            margin: 5px;
-            border-radius: 20px;
-            font-size: 14px;
-            color: #ccc;
+        .project-card:nth-child(2) .project-kicker {
+            background: var(--gold-soft);
+            color: #7c4a0f;
         }
 
-        /* Contact */
-        .contact {
-            text-align: center;
+        .project-card:nth-child(3) .project-kicker {
+            background: var(--blue-soft);
+            color: #244d7b;
+        }
+
+        .project-card:nth-child(4) .project-kicker {
+            background: #f0eaf7;
+            color: #533a77;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .tag {
+            padding: 6px 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 800;
+            background: #fbfcfa;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .skill-group {
+            min-height: 250px;
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+        }
+
+        .skill-group h3 {
+            margin: 0 0 16px;
+            font-size: 18px;
+        }
+
+        .skill-group p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .achievement-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .achievement {
+            min-height: 190px;
+            padding: 24px;
+            border-radius: 8px;
+            background: var(--ink);
+            color: white;
+        }
+
+        .achievement strong {
+            display: block;
+            color: #f2c076;
+            font-size: 32px;
+            line-height: 1;
+        }
+
+        .achievement span {
+            display: block;
+            margin-top: 14px;
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        .contact-band {
+            display: grid;
+            grid-template-columns: minmax(0, 0.72fr) minmax(280px, 0.28fr);
+            gap: 36px;
+            align-items: center;
+            padding: 38px;
+            border-radius: 8px;
+            background: var(--accent-dark);
+            color: white;
+        }
+
+        .contact-band h2 {
+            margin: 0;
+            font-size: clamp(30px, 4vw, 46px);
+            line-height: 1.08;
+        }
+
+        .contact-band p {
+            margin: 16px 0 0;
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        .contact-card {
+            display: grid;
+            gap: 10px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-card a {
+            color: white;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-actions .button {
+            border-color: rgba(255, 255, 255, 0.55);
+            color: white;
+        }
+
+        .contact-actions .button.primary {
+            border-color: white;
+            background: white;
+            color: var(--accent-dark);
         }
 
         footer {
+            padding: 28px 24px;
+            color: var(--muted);
             text-align: center;
-            padding: 20px;
-            color: #555;
-            border-top: 1px solid #222;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .nav {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 16px 24px;
+            }
+
+            .nav-links {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 4px;
+            }
+
+            .hero,
+            .section-heading,
+            .about-grid,
+            .timeline-item,
+            .contact-band {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 48px;
+            }
+
+            .project-grid,
+            .skills-grid,
+            .achievement-strip {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .container, .hero, .nav {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-top {
+                flex-direction: column-reverse;
+            }
+
+            .hero-panel, .panel, .project-card, .timeline-item, .skill-group, .contact-band {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 64px 0;
+            }
         }
     </style>
-
 </head>
-
 <body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Primary navigation">
+            <a class="brand" href="#top" aria-label="Sanjay K C home">
+                <span class="brand-mark">SK</span>
+                <span>Sanjay K C</span>
+            </a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
 
-    <!-- Navbar -->
-
-    <nav>
-        <h1>Sanjay KC</h1>
-        <div>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-
-    <div class="hero">
-        <h2>Backend Developer</h2>
-        <p>Building scalable backend systems using Java, Spring Boot, and microservices architecture.</p>
-
-        ```
-        <a href="#projects" class="btn btn-primary">View Work</a>
-        <a href="#contact" class="btn btn-secondary">Contact</a>
-        ```
-
-    </div>
-
-    <!-- About -->
-
-    <section>
-        <h3>About</h3>
-        <p>
-            Backend Developer with experience in designing production-grade systems using Java and Spring Boot.
-            Skilled in microservices, REST APIs, and cloud deployment. Solved 75+ problems on LeetCode.
-        </p>
-    </section>
-
-    <!-- Projects -->
-
-    <section id="projects">
-        <h3>Projects</h3>
-        <div class="grid">
-            <div class="card">
-                <h4>LinkLytics</h4>
-                <p>URL shortener and analytics platform with JWT authentication and scalable backend.</p>
+    <main id="top">
+        <section class="hero container" aria-label="Hero">
+            <div>
+                <span class="eyebrow">Java Developer | Core Java & Full Stack</span>
+                <h1>Building quality-assured Java software from requirements to production.</h1>
+                <p class="lead">
+                    I am Sanjay K C, a Java Developer with 1+ year of experience across SDLC, Core Java, Spring Boot, REST APIs,
+                    software validation, documentation, and client-deployed cloud-native solutions.
+                </p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#projects">View Projects</a>
+                    <a class="button secondary" href="mailto:sanjaykcarya@gmail.com">Email Me</a>
+                    <a class="button secondary" href="tel:+919611194682">Call</a>
+                </div>
             </div>
 
-            ```
-            <div class="card">
-                <h4>FieldProFSM</h4>
-                <p>Field service management system with real-time tracking and role-based dashboards.</p>
+            <aside class="hero-panel" aria-label="Profile summary">
+                <div class="profile-card">
+                    <div class="profile-top">
+                        <div>
+                            <h2>Sanjay K C</h2>
+                            <p>Bengaluru / Mysore, India</p>
+                        </div>
+                        <div class="avatar" aria-hidden="true">SK</div>
+                    </div>
+
+                    <div class="metric-grid" aria-label="Professional highlights">
+                        <div class="metric">
+                            <strong>1+</strong>
+                            <span>Year Java experience</span>
+                        </div>
+                        <div class="metric">
+                            <strong>100</strong>
+                            <span>RPS validated</span>
+                        </div>
+                        <div class="metric">
+                            <strong>75+</strong>
+                            <span>DSA problems</span>
+                        </div>
+                    </div>
+
+                    <svg class="architecture" viewBox="0 0 560 245" role="img" aria-label="Software delivery workflow from requirements to production">
+                        <rect x="28" y="36" width="132" height="58" rx="8" fill="#e7f4ef" stroke="#0f766e" />
+                        <text x="94" y="60" text-anchor="middle" fill="#104a45" font-size="15" font-weight="800">Requirements</text>
+                        <text x="94" y="80" text-anchor="middle" fill="#5e6a64" font-size="12">Client needs</text>
+                        <rect x="214" y="36" width="132" height="58" rx="8" fill="#fbf1df" stroke="#bd7b22" />
+                        <text x="280" y="60" text-anchor="middle" fill="#7c4a0f" font-size="15" font-weight="800">Spring Boot</text>
+                        <text x="280" y="80" text-anchor="middle" fill="#5e6a64" font-size="12">REST + JPA</text>
+                        <rect x="400" y="36" width="132" height="58" rx="8" fill="#e9f0fb" stroke="#456e95" />
+                        <text x="466" y="60" text-anchor="middle" fill="#244d7b" font-size="15" font-weight="800">Production</text>
+                        <text x="466" y="80" text-anchor="middle" fill="#5e6a64" font-size="12">Cloud delivery</text>
+                        <path d="M165 65H205" stroke="#5e6a64" stroke-width="2" />
+                        <path d="M200 58L208 65L200 72" fill="none" stroke="#5e6a64" stroke-width="2" />
+                        <path d="M351 65H391" stroke="#5e6a64" stroke-width="2" />
+                        <path d="M386 58L394 65L386 72" fill="none" stroke="#5e6a64" stroke-width="2" />
+                        <rect x="92" y="142" width="112" height="50" rx="8" fill="#ffffff" stroke="#dbe2dd" />
+                        <text x="148" y="163" text-anchor="middle" fill="#15201c" font-size="14" font-weight="800">JUnit</text>
+                        <text x="148" y="181" text-anchor="middle" fill="#5e6a64" font-size="12">Validation</text>
+                        <rect x="224" y="142" width="112" height="50" rx="8" fill="#ffffff" stroke="#dbe2dd" />
+                        <text x="280" y="163" text-anchor="middle" fill="#15201c" font-size="14" font-weight="800">JMeter</text>
+                        <text x="280" y="181" text-anchor="middle" fill="#5e6a64" font-size="12">Load tests</text>
+                        <rect x="356" y="142" width="112" height="50" rx="8" fill="#ffffff" stroke="#dbe2dd" />
+                        <text x="412" y="163" text-anchor="middle" fill="#15201c" font-size="14" font-weight="800">Docs</text>
+                        <text x="412" y="181" text-anchor="middle" fill="#5e6a64" font-size="12">Reports</text>
+                        <path d="M280 98V132" stroke="#0f766e" stroke-width="2" />
+                        <path d="M272 127L280 135L288 127" fill="none" stroke="#0f766e" stroke-width="2" />
+                    </svg>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Practical engineering with strong SDLC discipline.</h2>
+                    <p>
+                        I focus on software that is understandable, testable, documented, and ready for real client use.
+                    </p>
+                </div>
+                <div class="about-grid">
+                    <article class="panel">
+                        <h3>Professional Summary</h3>
+                        <p>
+                            Java Developer experienced in designing, developing, testing, and maintaining high-quality software
+                            solutions deployed at client end. Skilled in converting requirements into feasible designs, performing
+                            root cause analysis, writing test cases, validating software, and reporting project status across Agile delivery.
+                        </p>
+                    </article>
+                    <article class="panel">
+                        <h3>What I bring</h3>
+                        <ul class="quick-list">
+                            <li>Core Java, OOP, Collections, Multithreading, Java 8, SOLID, and design patterns.</li>
+                            <li>Spring Boot 3, Spring MVC, Security, Data JPA, REST APIs, API Gateway, and microservices.</li>
+                            <li>QA mindset with JUnit, Mockito, JMeter, debugging, bug tracking, and formal documentation.</li>
+                        </ul>
+                    </article>
+                </div>
             </div>
-        </div>
-        ```
+        </section>
 
-    </section>
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Experience</h2>
+                    <p>Client-facing Java development work with delivery, validation, documentation, and production ownership.</p>
+                </div>
+                <div class="timeline">
+                    <article class="timeline-item">
+                        <div class="timeline-date">June 2025 - Present</div>
+                        <div>
+                            <h3>Java Developer</h3>
+                            <p class="role-meta">River Engineering Technology Services</p>
+                            <ul>
+                                <li>Built client-deployed Java software by studying information needs, system flow, data usage, and work processes, then converting requirements into feasible SDLC-driven designs.</li>
+                                <li>Designed and executed test cases using JUnit and Mockito, performed root cause analysis, resolved bugs, and improved software quality and reliability.</li>
+                                <li>Modified software for performance, interface changes, and capability upgrades while maintaining specifications, activity notes, and status reports.</li>
+                                <li>Coordinated daily project status with team members and project managers while supporting professional customer communication across channels.</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="timeline-item">
+                        <div class="timeline-date">Live Product Work</div>
+                        <div>
+                            <h3>FieldProFSM & Giffy Consumer</h3>
+                            <p class="role-meta">Production software solutions</p>
+                            <ul>
+                                <li>Delivered FieldProFSM as a client-deployed field service management solution meeting quality assurance expectations.</li>
+                                <li>Supported Giffy Consumer, live on Google Play, with test scenario design, production issue analysis, and Apache JMeter validation for 100 RPS throughput.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-    <!-- Experience -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Featured Projects</h2>
+                    <p>Full-stack and backend-focused Java work across cloud-native delivery, analytics, QA, and production readiness.</p>
+                </div>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <span class="project-kicker">Client Deployed</span>
+                        <h3>FieldProFSM</h3>
+                        <ul>
+                            <li>Production field service management software built through requirement analysis, system-flow design, and SDLC execution.</li>
+                            <li>Included test case design, validation, performance improvements, bug fixes, documentation, and status reporting.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="tag">Java</span>
+                            <span class="tag">Spring Boot</span>
+                            <span class="tag">JUnit</span>
+                            <span class="tag">SDLC</span>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <span class="project-kicker">Google Play</span>
+                        <h3>Giffy Consumer</h3>
+                        <ul>
+                            <li>Quality-assured Java software with root cause analysis for production issues and Agile collaboration with functional teams.</li>
+                            <li>Validated 100 RPS throughput using Apache JMeter and supported smooth, on-time delivery through documentation and feedback loops.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="tag">Java</span>
+                            <span class="tag">Mockito</span>
+                            <span class="tag">JMeter</span>
+                            <span class="tag">QA</span>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <span class="project-kicker">Full Stack</span>
+                        <h3>Xorva</h3>
+                        <ul>
+                            <li>Full-stack Java solution using Spring Boot 3 and ReactJS, with system-flow design, client proposal ownership, and implementation.</li>
+                            <li>Integrated OAuth2, Stripe, Resilience4j, and GitHub Actions CI/CD for a cloud-native digital transformation workflow.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="tag">Spring Boot 3</span>
+                            <span class="tag">ReactJS</span>
+                            <span class="tag">OAuth2</span>
+                            <span class="tag">CI/CD</span>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <span class="project-kicker">Analytics</span>
+                        <h3>LinkLytics</h3>
+                        <ul>
+                            <li>Java software utility and analytics platform designed, developed, tested, and documented with Spring Boot and ReactJS.</li>
+                            <li>Applied JUnit/Mockito coverage, root cause analysis, and cloud infrastructure validation for 100 RPS production throughput.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="tag">REST APIs</span>
+                            <span class="tag">ReactJS</span>
+                            <span class="tag">Cloud</span>
+                            <span class="tag">Analytics</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-    <section id="experience">
-        <h3>Experience</h3>
-        <h4>Java Backend Developer</h4>
-        <p>River Engineering Technology Services</p>
-        <p>
-            Built microservices, REST APIs, API Gateway systems, and deployed applications using Docker, Kubernetes, and
-            AWS.
-        </p>
-    </section>
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Technical Skills</h2>
+                    <p>A focused Java backend foundation with full-stack delivery, testing, cloud, messaging, and documentation experience.</p>
+                </div>
+                <div class="skills-grid">
+                    <article class="skill-group">
+                        <h3>Core Java & Programming</h3>
+                        <p>Core Java, OOP, Collections, Multithreading, Design Patterns, SOLID Principles, Java 8, Exception Handling, Python, C, C++.</p>
+                    </article>
+                    <article class="skill-group">
+                        <h3>Frameworks & APIs</h3>
+                        <p>Spring Boot 3, Spring MVC, Spring Security, Spring Data JPA, Hibernate, REST APIs, Microservices, API Gateway, Spring Cloud Gateway.</p>
+                    </article>
+                    <article class="skill-group">
+                        <h3>QA & SDLC</h3>
+                        <p>Software solution design, root cause analysis, quality assurance, test case design and execution, validation, bug tracking, debugging, code reviews.</p>
+                    </article>
+                    <article class="skill-group">
+                        <h3>Tools & DevOps</h3>
+                        <p>Git, Maven, JUnit, Mockito, Apache JMeter, Postman, Docker, Kubernetes, GitLab CI/CD, GitHub Actions.</p>
+                    </article>
+                    <article class="skill-group">
+                        <h3>Data & Messaging</h3>
+                        <p>MySQL, PostgreSQL, Redis, Elasticsearch, Kafka, RabbitMQ, data modeling, caching, indexing, and event-driven workflows.</p>
+                    </article>
+                    <article class="skill-group">
+                        <h3>Cloud & Documentation</h3>
+                        <p>AWS, GCP, technical documentation, flowcharts, software specifications, project status reports, code comments, and client requirement documentation.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-    <!-- Skills -->
+        <section class="section" id="achievements">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Achievements</h2>
+                    <p>Measurable proof of delivery, quality ownership, and problem-solving discipline.</p>
+                </div>
+                <div class="achievement-strip">
+                    <div class="achievement">
+                        <strong>2</strong>
+                        <span>Live client-deployed Java software solutions delivered with full SDLC ownership.</span>
+                    </div>
+                    <div class="achievement">
+                        <strong>100%</strong>
+                        <span>Quality assurance parameters met across production delivery and validation work.</span>
+                    </div>
+                    <div class="achievement">
+                        <strong>75+</strong>
+                        <span>DSA problems solved on LeetCode, strengthening algorithmic and Core Java fundamentals.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <section>
-        <h3>Skills</h3>
-        <div class="skills">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>Microservices</span>
-            <span>Docker</span>
-            <span>Kubernetes</span>
-            <span>AWS</span>
-            <span>MySQL</span>
-            <span>PostgreSQL</span>
-            <span>React</span>
-        </div>
-    </section>
+        <section class="section" id="education">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Education</h2>
+                    <p>B.E. in Electronics & Communication Engineering from The National Institute of Engineering, Mysuru, completed June 2025.</p>
+                </div>
+            </div>
+        </section>
 
-    <!-- Contact -->
-
-    <section id="contact" class="contact">
-        <h3>Contact</h3>
-        <p>sanjaykcarya@gmail.com</p>
-        <p>
-            <a href="https://github.com/Sanjay0001748">GitHub</a> |
-            <a href="https://www.linkedin.com/in/sanjay2711/">LinkedIn</a> |
-            <a href="https://leetcode.com/u/mm8800420/">LeetCode</a>
-        </p>
-    </section>
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-band">
+                    <div>
+                        <h2>Let us build dependable Java software.</h2>
+                        <p>
+                            I am open to Java Developer, Backend Developer, and Full Stack Java roles where SDLC discipline,
+                            quality assurance, and production delivery matter.
+                        </p>
+                        <div class="contact-actions">
+                            <a class="button primary" href="mailto:sanjaykcarya@gmail.com">sanjaykcarya@gmail.com</a>
+                            <a class="button" href="tel:+919611194682">+91 9611194682</a>
+                        </div>
+                    </div>
+                    <div class="contact-card" aria-label="Professional links">
+                        <a href="https://www.linkedin.com/in/sanjay2711/" target="_blank" rel="noreferrer">LinkedIn</a>
+                        <a href="https://github.com/Sanjay0001748" target="_blank" rel="noreferrer">GitHub</a>
+                        <a href="https://leetcode.com/u/mm8800420/" target="_blank" rel="noreferrer">LeetCode</a>
+                        <span>Bengaluru / Mysore, India</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        © 2026 Sanjay KC
+        <span>&copy; 2026 Sanjay K C. Java Developer.</span>
     </footer>
-
 </body>
-
 </html>
